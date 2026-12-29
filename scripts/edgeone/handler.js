@@ -1,3 +1,4 @@
+/* global TRACKER_MIGRATIONS */
 import { createClient } from '@libsql/client/web';
 import worker from '../../src/server/worker';
 import { validateUsername } from '../../src/server/validation';
