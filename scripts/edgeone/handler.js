@@ -29,7 +29,7 @@ async function connect(config) {
     };
 }
 
-export default async function onRequest({ request, env = {} }) {
+export default async function handleTrackerApi({ request, env = {} }) {
     const config = { ...process.env, ...env };
     const unavailable = () =>
         Response.json(
