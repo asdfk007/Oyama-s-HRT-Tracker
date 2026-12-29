@@ -6,6 +6,29 @@ import { avatars, database, initialize } from './database.js';
 
 let ready;
 
+// Makers may supply a Node stream or an already buffered body. The shared
+// Worker expects a Fetch stream and enforces a different byte cap per route.
+function webRequest(request) {
+    let body = request.body;
+    if (body == null || typeof body.getReader === 'function') return request;
+    if (typeof body[Symbol.asyncIterator] === 'function') {
+        const source = body;
+        body = (async function* () {
+            for await (const chunk of source) {
+                yield typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+            }
+        })();
+    } else if (
+        typeof body === 'object' &&
+        !ArrayBuffer.isView(body) &&
+        !(body instanceof ArrayBuffer) &&
+        !(body instanceof Blob)
+    ) {
+        body = JSON.stringify(body);
+    }
+    return new Request(request.url, { method: request.method, headers: request.headers, body, duplex: 'half' });
+}
+
 async function connect(config) {
     const client = createClient({
         url: config.TURSO_DATABASE_URL.replace(/^libsql:/, 'https:'),
@@ -55,7 +78,7 @@ export default async function handleTrackerApi({ request, env = {} }) {
     const pending = [];
     try {
         const bindings = await ready;
-        const response = await worker.fetch(request, bindings, {
+        const response = await worker.fetch(webRequest(request), bindings, {
             waitUntil(task) {
                 pending.push(task);
             },
