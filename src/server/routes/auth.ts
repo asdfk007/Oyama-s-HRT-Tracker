@@ -44,6 +44,9 @@ export async function handleAuthRoute(ctx: RequestContext, jwtSecret: string): P
 
         username = username.trim();
         if (!validateUsername(username)) return jsonError('INVALID_REQUEST', 'Invalid username format', 400);
+        if (env.REGISTRATION_USERNAME && username !== env.REGISTRATION_USERNAME) {
+            return jsonError('FORBIDDEN', 'Registration is restricted to the site owner.', 403);
+        }
         if (reservedForAdmin(env, username)) return jsonError('CONFLICT', 'Username already taken', 409);
         const passVal = validatePassword(password);
         if (!passVal.valid) return jsonError('INVALID_REQUEST', passVal.error!, 400);

@@ -2,6 +2,7 @@ export interface Env {
     DB: D1Database;
     ASSETS: Fetcher;
     JWT_SECRET: string;
+    REGISTRATION_USERNAME?: string;
     ADMIN_USERNAME?: string;
     ADMIN_PASSWORD?: string;
     PUBLIC_APP_ORIGIN?: string;
