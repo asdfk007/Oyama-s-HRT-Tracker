@@ -9,7 +9,7 @@ const migrations = readdirSync('migrations')
 
 await build({
     entryPoints: ['scripts/edgeone/handler.js'],
-    outfile: 'node-functions/api/[[default]].js',
+    outfile: 'scripts/edgeone/bundle.mjs',
     bundle: true,
     platform: 'node',
     target: 'node22',
