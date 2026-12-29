@@ -23,6 +23,7 @@ import type { TargetBand } from '../utils/targetRange';
 import PixelCat from '../components/PixelCat';
 import DoseDoodle from '../components/DoseDoodle';
 import CommunityVotePrompt from '../components/CommunityVotePrompt';
+import RegistrationFooter from '../components/RegistrationFooter';
 import Doodle from '../components/Doodle';
 import Tick from '../components/Tick';
 import { useHRTMode } from '../contexts/HRTModeContext';
@@ -958,6 +959,7 @@ const Home: React.FC<HomeProps> = ({
                     </div>
                 )}
                 <CommunityVotePrompt onVote={onNavigateToCommunityVote} onSignIn={onCommunityVoteSignIn} />
+                <RegistrationFooter />
             </main>
         </div>
     );

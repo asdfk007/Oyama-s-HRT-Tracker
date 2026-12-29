@@ -7,6 +7,7 @@ import PlanWizard from '../components/PlanWizard';
 import PageHeader from '../components/PageHeader';
 import StepFoot from '../components/StepFoot';
 import Wordmark from '../components/Wordmark';
+import RegistrationFooter from '../components/RegistrationFooter';
 import OnboardingCurve, { useOnboardingCurve, BEATS, type Beat, type CurveData } from '../components/OnboardingCurve';
 import { useTranslation } from '../contexts/LanguageContext';
 import { useHRTMode } from '../contexts/HRTModeContext';
@@ -667,6 +668,7 @@ const Onboarding: React.FC<OnboardingProps> = ({
                         onNext={next}
                         disabled={!ready}
                     />
+                    <RegistrationFooter />
                 </div>
             </div>
         </div>
